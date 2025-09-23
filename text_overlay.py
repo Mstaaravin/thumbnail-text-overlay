@@ -41,7 +41,6 @@ ENABLE_SHADOW = True
 SHADOW_OFFSET = (4, 8)  # (x, y) pixels
 ENABLE_OUTLINE = True
 OUTLINE_THICKNESS = 2
-
 ENABLE_SHADOW_BLUR = True
 SHADOW_BLUR_RADIUS = 3  # Intensidad del difuminado (1-10)
 
