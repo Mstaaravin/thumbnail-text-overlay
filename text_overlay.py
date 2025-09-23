@@ -42,6 +42,9 @@ SHADOW_OFFSET = (4, 8)  # (x, y) pixels
 ENABLE_OUTLINE = True
 OUTLINE_THICKNESS = 2
 
+ENABLE_SHADOW_BLUR = True
+SHADOW_BLUR_RADIUS = 3  # Intensidad del difuminado (1-10)
+
 # Text wrapping
 ENABLE_TEXT_WRAPPING = True
 MAX_LINE_WIDTH = 0.9  # Porcentaje del ancho de imagen (0.9 = 90%)
@@ -341,7 +344,7 @@ def get_text_alignment_offset(lines, font, position_mode):
 def render_text_effects(image, lines, position, font, config):
     """
     Render shadow, outline, and main text using PIL for proper UTF-8 support.
-    Now supports all alignment modes.
+    Now supports blurred shadow for a more professional look.
     
     Args:
         image: OpenCV image array (will be modified in-place)
@@ -358,17 +361,47 @@ def render_text_effects(image, lines, position, font, config):
     # Convert OpenCV image (BGR) to PIL image (RGB)
     image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
     pil_image = Image.fromarray(image_rgb)
-    draw = ImageDraw.Draw(pil_image)
     
     x, y = position
     
+    # Create dummy draw for measurements
+    dummy_img = Image.new('RGB', (1, 1))
+    draw_dummy = ImageDraw.Draw(dummy_img)
+    
     # Get line height for spacing
-    bbox = draw.textbbox((0, 0), "Ag", font=font)
+    bbox = draw_dummy.textbbox((0, 0), "Ag", font=font)
     line_height = bbox[3] - bbox[1]
     line_spacing = int(line_height * LINE_SPACING)
     
     # Calculate alignment offsets for each line
     alignment_offsets = get_text_alignment_offset(lines, font, config['position_mode'])
+    
+    # Render shadow with blur if enabled
+    if ENABLE_SHADOW:
+        # Create a transparent layer for the shadow
+        shadow_layer = Image.new('RGBA', (width, height), (0, 0, 0, 0))
+        shadow_draw = ImageDraw.Draw(shadow_layer)
+        
+        shadow_color_rgb = (SHADOW_COLOR[2], SHADOW_COLOR[1], SHADOW_COLOR[0])
+        
+        current_y = y
+        for i, line in enumerate(lines):
+            line_x = x + alignment_offsets[i]
+            shadow_x = line_x + SHADOW_OFFSET[0]
+            shadow_y = current_y + SHADOW_OFFSET[1]
+            shadow_draw.text((shadow_x, shadow_y), line, font=font, fill=shadow_color_rgb)
+            current_y += line_spacing
+        
+        # Apply blur to shadow layer if enabled
+        if ENABLE_SHADOW_BLUR:
+            from PIL import ImageFilter
+            shadow_layer = shadow_layer.filter(ImageFilter.GaussianBlur(radius=SHADOW_BLUR_RADIUS))
+        
+        # Composite shadow layer onto main image
+        pil_image.paste(shadow_layer, (0, 0), shadow_layer)
+    
+    # Now draw outline and main text on the image
+    draw = ImageDraw.Draw(pil_image)
     
     current_y = y
     
@@ -377,15 +410,8 @@ def render_text_effects(image, lines, position, font, config):
         line_x = x + alignment_offsets[i]
         
         # Convert colors from BGR to RGB for PIL
-        text_color_rgb = (TEXT_COLOR[2], TEXT_COLOR[1], TEXT_COLOR[0])  # BGR to RGB
-        shadow_color_rgb = (SHADOW_COLOR[2], SHADOW_COLOR[1], SHADOW_COLOR[0])  # BGR to RGB
-        outline_color_rgb = (OUTLINE_COLOR[2], OUTLINE_COLOR[1], OUTLINE_COLOR[0])  # BGR to RGB
-        
-        # Render shadow
-        if ENABLE_SHADOW:
-            shadow_x = line_x + SHADOW_OFFSET[0]
-            shadow_y = current_y + SHADOW_OFFSET[1]
-            draw.text((shadow_x, shadow_y), line, font=font, fill=shadow_color_rgb)
+        text_color_rgb = (TEXT_COLOR[2], TEXT_COLOR[1], TEXT_COLOR[0])
+        outline_color_rgb = (OUTLINE_COLOR[2], OUTLINE_COLOR[1], OUTLINE_COLOR[0])
         
         # Render outline (simulate by drawing text multiple times around the main position)
         if ENABLE_OUTLINE:
@@ -408,6 +434,7 @@ def render_text_effects(image, lines, position, font, config):
     
     # Copy result back to original image
     image[:] = image_bgr_result
+
 
 def get_multiline_text_bbox_pil(lines, position, font):
     """
