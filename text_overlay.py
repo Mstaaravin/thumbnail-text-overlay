@@ -27,7 +27,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 # --- Text Styling Configuration ---
 FONT_PATH = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"  # External font path
 FONT_SYSTEM_NAME = "DejaVu Sans"  # System font name for Linux
-FONT_SIZE = 90  # PIL font size in points
+FONT_SIZE = 95  # PIL font size in points
 FONT_FALLBACK = cv2.FONT_HERSHEY_DUPLEX  # OpenCV fallback (not used with PIL)
 FONT_THICKNESS = 20  # Not used with PIL but kept for compatibility
 
@@ -40,7 +40,7 @@ OUTLINE_COLOR = (0, 0, 0)     # Black
 ENABLE_SHADOW = True
 SHADOW_OFFSET = (4, 8)  # (x, y) pixels
 ENABLE_OUTLINE = True
-OUTLINE_THICKNESS = 1
+OUTLINE_THICKNESS = 2
 
 # Text wrapping
 ENABLE_TEXT_WRAPPING = True
