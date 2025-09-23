@@ -15,6 +15,10 @@ A Python script that automatically overlays customizable text on images with pro
 - **Image Quality**: Preserves original image quality with configurable output settings
 - **Extensible Architecture**: Centralized configuration with global variables for easy customization
 
+## Output Example
+
+![Texto alternativo](./doc/img/output.png)
+
 ## Usage
 ```bash
 python text_overlay.py <image_path> "<text>" -o <output_path>
