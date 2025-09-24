@@ -1,6 +1,6 @@
-# TextOverlay - Image Text Overlay Script
+# Thumbnail Text Overlay - Image Text Overlay Script
 
-A Python script that automatically overlays customizable text on images with professional styling effects. Built with OpenCV and PIL/Pillow for high-quality text rendering with full UTF-8 support.
+Python script for adding customizable text overlays to images using OpenCV and PIL/Pillow - perfect for video thumbnails
 
 ## Table of Contents
 
