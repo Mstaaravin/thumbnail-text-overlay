@@ -1,4 +1,4 @@
-# Thumbnail Text Overlay - Image Text Overlay Script
+# Thumbnails Text Overlay - Image Text Overlay Script
 
 Python script for adding customizable text overlays to images using OpenCV and PIL/Pillow - perfect for video thumbnails
 
