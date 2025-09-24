@@ -1,4 +1,4 @@
-# Screengen - Image Text Overlay Tool
+# TextOverlay - Image Text Overlay Script
 
 A Python script that automatically overlays customizable text on images with professional styling effects. Built with OpenCV and PIL/Pillow for high-quality text rendering with full UTF-8 support.
 
