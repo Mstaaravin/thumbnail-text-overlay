@@ -25,9 +25,9 @@ if hasattr(sys.stderr, 'reconfigure'):
 # =============================================================================
 
 # --- Text Styling Configuration ---
-FONT_PATH = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"  # External font path
+FONT_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"  # External font path
 FONT_SYSTEM_NAME = "DejaVu Sans"  # System font name for Linux
-FONT_SIZE = 95  # PIL font size in points
+FONT_SIZE = 85  # PIL font size in points
 FONT_FALLBACK = cv2.FONT_HERSHEY_DUPLEX  # OpenCV fallback (not used with PIL)
 FONT_THICKNESS = 20  # Not used with PIL but kept for compatibility
 
@@ -55,7 +55,7 @@ POSITION_MODE = "center_left"  # Options: top_left, top_center, top_right,
                          #          bottom_left, bottom_center, bottom_right, custom
 MARGIN_TOP = 80     # Pixels from top edge
 MARGIN_BOTTOM = 80  # Pixels from bottom edge
-MARGIN_SIDES = 50   # Pixels from left/right edges
+MARGIN_SIDES = 100   # Pixels from left/right edges
 
 # Custom position (when POSITION_MODE = "custom")
 CUSTOM_X = 100
